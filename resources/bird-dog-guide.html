@@ -249,6 +249,8 @@
               Grab the guide below. After you have it, if you already have a park that fits, you can send it to deals@ovcoparks.com or through our submit form, and we will run it against the buy box and get back to you.
             </p>
 
+            <a id="guide-quiz-link" data-quiz-link href="https://orbit.overlandparkscollective.com/guide" class="quiz-link block w-full text-center border border-rust/70 text-white font-heading font-bold text-[14px] tracking-[0.04em] py-4 px-4 rounded-lg mb-6 hover:bg-rust/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust active:bg-rust/25">[COPY: Content Strategist, guide-page-quiz-link-label]</a>
+
             <form id="guide-form" novalidate class="space-y-4">
               <div>
                 <label for="gf-first_name" class="sr-only">First Name</label>
@@ -444,6 +446,14 @@
     // so the guide form's page_url (location.href) still carries them to Orbit.
     if (location.search) {
       document.querySelectorAll('a[href="/resources/bird-dog-guide.html"], a[href="/resources/"]').forEach((a) => {
+        a.setAttribute('href', a.getAttribute('href') + location.search);
+      });
+    }
+
+    // The Orbit guide quiz link carries the same query string, so the quiz's
+    // early-capture page_url keeps every utm_* parameter.
+    if (location.search) {
+      document.querySelectorAll('a[data-quiz-link]').forEach((a) => {
         a.setAttribute('href', a.getAttribute('href') + location.search);
       });
     }
