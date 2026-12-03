@@ -246,7 +246,7 @@
               Free Bird Dog Guide: How To Get Paid Bringing Us Deals
             </h1>
             <p class="font-body text-[15px] leading-[1.6] text-rust text-center mb-6">
-              Enter your info below and we'll send it to your email instantly.
+              Grab the guide below. After you have it, if you already have a park that fits, you can send it to deals@ovcoparks.com or through our submit form, and we will run it against the buy box and get back to you.
             </p>
 
             <form id="guide-form" novalidate class="space-y-4">
@@ -278,13 +278,14 @@
 
               <p id="gf-err-form" class="gf-error focus:outline-none" role="alert" tabindex="-1" hidden></p>
 
-              <button type="submit" class="btn-submit w-full bg-rust hover:bg-rust-light active:bg-rust-dark text-white font-heading font-bold text-[14px] tracking-[0.08em] uppercase py-4 rounded-lg disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-rust disabled:active:bg-rust">SEND IT OVER</button>
+              <button type="submit" class="btn-submit w-full bg-rust hover:bg-rust-light active:bg-rust-dark text-white font-heading font-bold text-[14px] tracking-[0.08em] uppercase py-4 rounded-lg disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-rust disabled:active:bg-rust" aria-label="Send me the free guide">Send me the free guide</button>
             </form>
 
             <div id="gf-success" hidden role="status" tabindex="-1" class="text-center py-8 focus:outline-none">
               <h2 class="font-heading font-extrabold text-[22px] leading-[1.25] tracking-[-0.02em] text-white mb-3">Check your inbox, <span id="gf-name"></span>.</h2>
               <p class="font-body text-[16px] leading-[1.7] text-white/80 mb-2">Your Bird Dog Guide is on its way.</p>
-              <p class="font-body text-[13px] leading-[1.6] text-white/50">Not there in a few minutes? Check your spam folder.</p>
+              <p class="font-body text-[13px] leading-[1.6] text-white/50 mb-4">Not there in a few minutes? Check your spam folder.</p>
+              <p class="font-body text-[15px] leading-[1.7] text-white/80">If you already have a park, send it to deals@ovcoparks.com, or use the submit form we will include in the next emails.</p>
             </div>
 
             <script>
@@ -309,7 +310,7 @@
                 if (!first) { show('first_name', 'Please enter your first name.'); bad = true; }
                 if (!EMAIL_RE.test(email)) { show('email', 'Please enter a valid email.'); bad = true; }
                 if (bad) { form.querySelector('[aria-invalid="true"]').focus(); return; }
-                btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…';
+                btn.disabled = true; const label = btn.textContent; btn.textContent = 'Sending…'; btn.setAttribute('aria-label', 'Sending…');
                 try {
                   // AbortController + setTimeout (AbortSignal.timeout throws on Safari/iOS < 16).
                   const ctl = new AbortController();
@@ -340,7 +341,7 @@
                   else if (res.status === 429) { show('form', 'Too many requests. Please try again in a little while.'); }
                   else { show('form', GENERIC); }
                 } catch { show('form', GENERIC); }
-                btn.disabled = false; btn.textContent = label;
+                btn.disabled = false; btn.textContent = label; btn.setAttribute('aria-label', label);
                 (form.querySelector('[aria-invalid="true"]') || document.getElementById('gf-err-form')).focus();
               });
             })();
@@ -358,8 +359,17 @@
               <h2 class="font-heading font-800 text-[24px] tracking-[-0.02em] text-obsidian">Bird Dog Deal Hunting Guide</h2>
             </div>
 
+            <p class="font-body text-[18px] leading-[1.7] text-obsidian mb-5">
+              If you want to find, underwrite, and offer on RV parks and mobile home parks, start with the same checklist I use when a deal hits my desk.
+            </p>
+            <p class="font-body text-[16px] leading-[1.8] text-stone mb-5">
+              Orbit is free. I will show you how I find parks, how I talk with brokers and sellers, how I underwrite an offering memorandum, and how I put an offer together. If you find a park that fits, we work it together under a written agreement, and you get paid when the work you brought actually helps a deal close.
+            </p>
+            <p class="font-body text-[16px] leading-[1.8] text-stone mb-5">
+              The Bird Dog Deal Hunting Guide is a free step by step checklist for finding and packaging deals we actually want to buy. It covers our buy box, the questions I ask, and how to deliver a deal so we can say yes or no quickly. If you are just getting started, it will keep you from sending a half-built lead. If you already send deals, it is the same filter we use on our side, so you can see what we need before you spend time on a file that is missing the basics.
+            </p>
             <p class="font-body text-[16px] leading-[1.8] text-stone mb-8">
-              A step-by-step checklist for finding and packaging RV park and mobile home park deals. You'll learn exactly what criteria to look for before reaching out, what questions to ask on your discovery call, and what documents to gather so your buyer can evaluate quickly. Stop wasting time on deals that don't fit. This guide helps you filter fast and deliver deals that actually close.
+              I run Overland Collective, and I own and operate Goldsmith RV Park and Inn Town Campground.
             </p>
 
             <h3 class="font-heading font-700 text-[14px] tracking-[0.02em] text-obsidian mb-5">What you'll learn:</h3>
@@ -429,6 +439,14 @@
     window.addEventListener('scroll', () => {
       nav.style.boxShadow = window.scrollY > 10 ? '0 1px 8px rgba(26,26,26,0.06)' : 'none';
     }, { passive: true });
+
+    // Keep UTM and other query parameters on in-page links to the resources pages,
+    // so the guide form's page_url (location.href) still carries them to Orbit.
+    if (location.search) {
+      document.querySelectorAll('a[href="/resources/bird-dog-guide.html"], a[href="/resources/"]').forEach((a) => {
+        a.setAttribute('href', a.getAttribute('href') + location.search);
+      });
+    }
   </script>
 
 </body>
