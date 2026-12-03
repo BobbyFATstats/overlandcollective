@@ -196,7 +196,7 @@
               <div class="flex-1">
                 <h2 class="font-heading font-800 text-[20px] tracking-[-0.01em] text-obsidian mb-2">Bird Dog Deal Hunting Guide</h2>
                 <p class="font-body text-[15px] leading-[1.7] text-stone">
-                  A free step-by-step checklist for finding and packaging RV park and mobile home park deals. Learn our exact buy box criteria, what questions to ask, and how to deliver deals that actually close.
+                  The Bird Dog Deal Hunting Guide is a free step by step checklist for finding and packaging deals we actually want to buy. It covers our buy box, the questions I ask, and how to deliver a deal so we can say yes or no quickly.
                 </p>
               </div>
               <div class="flex-shrink-0">
@@ -245,6 +245,14 @@
     window.addEventListener('scroll', () => {
       nav.style.boxShadow = window.scrollY > 10 ? '0 1px 8px rgba(26,26,26,0.06)' : 'none';
     }, { passive: true });
+
+    // Keep UTM and other query parameters on in-page links to the resources pages,
+    // so the guide form's page_url (location.href) still carries them to Orbit.
+    if (location.search) {
+      document.querySelectorAll('a[href="/resources/bird-dog-guide.html"], a[href="/resources/"]').forEach((a) => {
+        a.setAttribute('href', a.getAttribute('href') + location.search);
+      });
+    }
   </script>
 
 </body>
